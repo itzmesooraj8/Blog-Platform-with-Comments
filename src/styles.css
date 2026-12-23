@@ -1,125 +1,108 @@
 @import 'tailwindcss';
 
-/*
-  Design tokens. Everything rounded is a squircle (see the global rule below),
-  so radii run a step larger than a plain border-radius would. The palette is
-  a warm near-black with an ember gradient: orange, amber and a red.
-*/
 @theme {
-  --font-sans: 'Google Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 
-  --color-bg: #0b0908;
-  --color-surface: #121010;
-  --color-surface-2: #191514;
-  --color-raised: #211b19;
-  --color-line: rgb(255 236 224 / 0.08);
-  --color-line-strong: rgb(255 236 224 / 0.14);
-  --color-fg: #f3ede8;
-  --color-muted: #a89e97;
-  --color-faint: #746a64;
-  --color-accent: #ff7a45;
-  --color-accent-2: #ffb547;
-  --color-accent-3: #ff4d6d;
+  --color-paper: #f5f0e7;
+  --color-paper-2: #ece4d7;
+  --color-paper-3: #e3d9c9;
+  --color-ink: #211c18;
+  --color-ink-2: #4d443b;
+  --color-muted: #7a6f63;
+  --color-line: #ddd2c2;
+  --color-line-strong: #cbbda9;
+  --color-accent: #d9532c;
+  --color-accent-2: #b8411f;
+  --color-accent-soft: #f6d9cd;
+  --color-sage: #6f8069;
+  --color-butter: #eac57e;
+  --color-night: #211c18;
 
-  --radius-control: 14px;
-  --radius-control-lg: 16px;
-  --radius-card: 24px;
-  --radius-card-sm: 18px;
-  --radius-window: 20px;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  --animate-fade: fade 0.35s ease both;
+  --animate-pop: pop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
 
-  --shadow-glow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
-
-  --animate-aurora-a: aurora-a 18s ease-in-out infinite alternate;
-  --animate-aurora-b: aurora-b 22s ease-in-out infinite alternate;
-  --animate-aurora-c: aurora-c 26s ease-in-out infinite alternate;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-dash: dash 2.4s linear infinite;
-  --animate-cursor-a: cursor-a 9s ease-in-out infinite;
-  --animate-cursor-b: cursor-b 11s ease-in-out infinite;
-
-  @keyframes aurora-a {
-    from { transform: translate3d(-10%, -6%, 0) scale(1); }
-    to { transform: translate3d(12%, 8%, 0) scale(1.15); }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
-  @keyframes aurora-b {
-    from { transform: translate3d(8%, 6%, 0) scale(1.1); }
-    to { transform: translate3d(-14%, -4%, 0) scale(0.95); }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
-  @keyframes aurora-c {
-    from { transform: translate3d(0, 10%, 0) scale(0.9); }
-    to { transform: translate3d(6%, -10%, 0) scale(1.2); }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  @keyframes dash {
-    to { stroke-dashoffset: -24; }
-  }
-  @keyframes cursor-a {
-    0%, 100% { transform: translate(0, 0); }
-    30% { transform: translate(90px, 30px); }
-    60% { transform: translate(40px, 80px); }
-  }
-  @keyframes cursor-b {
-    0%, 100% { transform: translate(0, 0); }
-    35% { transform: translate(-70px, 50px); }
-    70% { transform: translate(-20px, -30px); }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
 }
 
 @layer base {
-  /* Every rounded rectangle is a squircle. True circles opt out with .round. */
-  *,
-  *::before,
-  *::after {
-    corner-shape: squircle;
-    border-color: var(--color-line);
-  }
-  .round,
-  .round::before,
-  .round::after {
-    corner-shape: round;
-  }
-
   html {
-    background-color: var(--color-bg);
-    color-scheme: dark;
-    overscroll-behavior-y: none;
+    background-color: var(--color-paper);
+    color-scheme: light;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
+
   body {
-    background-color: var(--color-bg);
-    color: var(--color-fg);
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(ellipse 80% 55% at 85% -5%, rgb(234 197 126 / 0.24), transparent 65%),
+      radial-gradient(ellipse 60% 45% at -5% 20%, rgb(217 83 44 / 0.07), transparent 70%);
+    background-attachment: fixed;
+    color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: 'ss01', 'cv11';
-    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
+
   ::selection {
-    background: rgb(255 122 69 / 0.35);
-    color: #fff;
+    background: rgb(217 83 44 / 0.24);
+    color: var(--color-ink);
   }
+
   button,
   input,
-  textarea {
+  textarea,
+  select {
     font: inherit;
-    letter-spacing: inherit;
     color: inherit;
   }
-  :focus-visible {
-    outline: 2px solid rgb(255 122 69 / 0.7);
-    outline-offset: 2px;
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  img {
+    display: block;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -132,58 +115,447 @@
   }
 }
 
-/*
-  The depth edge, as in the Freebuff desktop app: no painted border, an inset
-  1px edge and a 2px highlight along the top so the surface reads as lit from
-  above. It is drawn on ::after so it sits over children that reach the edge.
-  The element must be positioned; change the edge with --depth-edge.
-*/
-@utility depth {
-  border-color: transparent;
-  &::after {
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1220px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.8rem;
+    padding-inline: 1.2rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+  .btn-sm {
+    height: 2.3rem;
+    padding-inline: 0.95rem;
+    font-size: 0.8rem;
+  }
+  .btn-lg {
+    height: 3.2rem;
+    padding-inline: 1.65rem;
+    font-size: 0.95rem;
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: 0 10px 24px -14px rgb(33 28 24 / 0.7);
+  }
+  .btn-dark:hover:not(:disabled) {
+    background: #372f28;
+    transform: translateY(-1px);
+    box-shadow: 0 16px 28px -16px rgb(33 28 24 / 0.65);
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    color: #fff;
+    box-shadow: 0 12px 26px -14px rgb(217 83 44 / 0.85);
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: var(--color-accent-2);
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+    background: transparent;
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-soft {
+    background: rgb(33 28 24 / 0.06);
+    color: var(--color-ink);
+  }
+  .btn-soft:hover:not(:disabled) {
+    background: rgb(33 28 24 / 0.11);
+  }
+  .btn-danger {
+    background: #b33a2a;
+    color: #fff;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: #972d20;
+  }
+  .btn-paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn-paper:hover:not(:disabled) {
+    background: #fff;
+    transform: translateY(-1px);
+  }
+  .btn-ghost-light {
+    color: rgb(245 240 231 / 0.82);
+    border-color: rgb(245 240 231 / 0.24);
+  }
+  .btn-ghost-light:hover:not(:disabled) {
+    background: rgb(245 240 231 / 0.1);
+    color: #fff;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    height: 3rem;
+    padding-inline: 0.95rem;
+    border-radius: 14px;
+    border: 1px solid var(--color-line-strong);
+    background: #fcf9f3;
+    color: var(--color-ink);
+    font-size: 0.925rem;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .field::placeholder {
+    color: #a2978a;
+  }
+  .field:hover {
+    border-color: #b9a891;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background: #fffdf9;
+    box-shadow: 0 0 0 3px rgb(217 83 44 / 0.13);
+  }
+  .field[aria-invalid='true'] {
+    border-color: #b33a2a;
+  }
+  textarea.field {
+    height: auto;
+    padding-block: 0.8rem;
+    line-height: 1.65;
+    resize: vertical;
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-ink-2);
+    letter-spacing: 0.01em;
+  }
+  .field-error {
+    margin-top: 0.45rem;
+    font-size: 0.79rem;
+    color: #a23324;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-2);
+    text-decoration: none;
+    border-radius: 999px;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+    background: rgb(33 28 24 / 0.05);
+  }
+  .nav-link[aria-current='page'] {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .nav-link[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0.08rem;
+    width: 0.9rem;
+    height: 2px;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    background: var(--color-accent);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .text-link:hover {
+    color: var(--color-accent-2);
+  }
+  .text-link svg {
+    transition: transform 0.2s ease;
+  }
+  .text-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-paper-2);
+  }
+  .skeleton::after {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow:
-      inset 0 0 0 1px var(--depth-edge, var(--color-line-strong)),
-      inset 0 2px 0 var(--depth-highlight, rgb(255 255 255 / 0.12));
-    transition: box-shadow 0.25s;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  .paper-card {
+    background: #fffdf8;
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 22px 50px -38px rgb(60 42 24 / 0.4);
   }
 }
 
-@utility text-balance {
+/* Long-form story typography. Everything here is scoped to rendered Markdown. */
+.prose-margin {
+  color: #3e362f;
+  font-size: 1.075rem;
+  line-height: 1.86;
+  letter-spacing: 0.002em;
+}
+@media (min-width: 768px) {
+  .prose-margin {
+    font-size: 1.16rem;
+    line-height: 1.88;
+  }
+}
+.prose-margin > *:first-child {
+  margin-top: 0;
+}
+.prose-margin > p {
+  margin-block: 1.35em;
+}
+.prose-margin > p:first-of-type::first-letter {
+  float: left;
+  padding: 0.07em 0.12em 0 0;
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  font-weight: 400;
+  line-height: 0.78;
+  color: var(--color-accent);
+}
+@media (min-width: 768px) {
+  .prose-margin > p:first-of-type::first-letter {
+    font-size: 5.2rem;
+  }
+}
+.prose-margin h2,
+.prose-margin h3,
+.prose-margin h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
-@utility text-pretty {
+.prose-margin h2 {
+  margin: 1.65em 0 0.55em;
+  font-size: 2.05rem;
+  line-height: 1.08;
+}
+.prose-margin h3 {
+  margin: 1.5em 0 0.5em;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+.prose-margin h4 {
+  margin: 1.5em 0 0.4em;
+  font-size: 1.3rem;
+}
+.prose-margin strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.prose-margin em {
+  font-style: italic;
+}
+.prose-margin a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+.prose-margin a:hover {
+  color: var(--color-accent-2);
+}
+.prose-margin blockquote {
+  position: relative;
+  margin: 2.1em 0;
+  padding: 0.2em 0 0.2em 1.5em;
+  border-left: 3px solid var(--color-accent);
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--color-ink);
   text-wrap: pretty;
 }
-
-/* Soft noise, for a layer inside the hero and CTA backdrops. */
-@utility noise {
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+@media (min-width: 768px) {
+  .prose-margin blockquote {
+    margin-left: -1.6rem;
+    padding-left: 1.6rem;
+    font-size: 1.85rem;
+  }
+}
+.prose-margin ul,
+.prose-margin ol {
+  margin-block: 1.35em;
+  padding-left: 1.35em;
+}
+.prose-margin ul {
+  list-style: none;
+  padding-left: 0.1em;
+}
+.prose-margin ul > li {
+  position: relative;
+  padding-left: 1.45em;
+  margin-block: 0.65em;
+}
+.prose-margin ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  top: 0.72em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.prose-margin ol {
+  list-style: decimal;
+}
+.prose-margin ol > li {
+  padding-left: 0.35em;
+  margin-block: 0.55em;
+}
+.prose-margin ol > li::marker {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.9em;
+}
+.prose-margin code {
+  padding: 0.14em 0.38em;
+  border-radius: 6px;
+  background: var(--color-paper-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  color: #8e3a21;
+}
+.prose-margin pre {
+  margin: 1.9em 0;
+  padding: 1.2rem 1.35rem;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: var(--color-night);
+  color: #f2eadf;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+.prose-margin pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+.prose-margin hr {
+  height: 1px;
+  margin: 2.5em auto;
+  width: 40%;
+  border: 0;
+  background: var(--color-line-strong);
 }
 
-/* A fine grid that fades out towards the edges. */
-@utility grid-lines {
-  background-image:
-    linear-gradient(to right, rgb(255 236 224 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 236 224 / 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
+/* Thin, warm scrollbars on horizontal tag rails. */
+.no-scrollbar {
+  scrollbar-width: none;
 }
-
-/* Gradient text for a highlighted word. */
-@utility text-gradient {
-  background: linear-gradient(100deg, #ffffff 0%, #ffd2bd 40%, #ffb547 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.section-mask {
-  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

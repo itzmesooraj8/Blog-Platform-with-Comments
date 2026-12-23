@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="A sunlit lane between old buildings">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b38d"/><stop offset=".62" stop-color="#f8d9b8"/><stop offset="1" stop-color="#f5c99d"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d7b5"/><stop offset="1" stop-color="#c98a5e"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.25 0 0 0 0 0.1 0 0 0 0 0.04 0 0 0 .14 0"/></filter>
+  </defs>
+  <rect width="1200" height="720" fill="url(#sky)"/>
+  <circle cx="615" cy="252" r="96" fill="#ffe4a3"/>
+  <circle cx="615" cy="252" r="140" fill="#ffe4a3" opacity=".22"/>
+  <g fill="#6b3e3e" opacity=".5">
+    <path d="M716 170c10-12 24-12 32 0 10-10 24-8 30 4-18-2-42-2-62-4Z"/><path d="M770 144c8-9 18-9 24 0 8-8 18-6 22 3-14-1-32-1-46-3Z"/>
+  </g>
+  <!-- distant buildings -->
+  <rect x="505" y="270" width="80" height="172" fill="#b7664a"/>
+  <rect x="580" y="315" width="70" height="127" fill="#d08a5e"/>
+  <rect x="650" y="290" width="58" height="152" fill="#a9533f"/>
+  <rect x="528" y="305" width="16" height="26" rx="7" fill="#f7d9a8"/><rect x="552" y="305" width="16" height="26" rx="7" fill="#f7d9a8"/>
+  <!-- left row -->
+  <path d="M0 140 480 298v144L0 650Z" fill="#d6683f"/>
+  <path d="M0 140 480 298l-64 52L0 226Z" fill="#8e3d2c"/>
+  <path d="M0 315 392 356l-62 62L0 388Z" fill="#e9b27f" opacity=".8"/>
+  <g fill="#542b28">
+    <path d="M84 300l54 12v88l-54-10Z"/><path d="M206 327l50 11v74l-50-12Z"/><path d="M322 353l38 8v58l-38-9Z"/>
+  </g>
+  <g fill="#f4c47e" opacity=".65">
+    <path d="M84 300l54 12v20l-54-12Z"/><path d="M206 327l50 11v18l-50-11Z"/><path d="M322 353l38 8v16l-38-8Z"/>
+  </g>
+  <!-- right row -->
+  <path d="M1200 60 720 282v160l480 250Z" fill="#b24c36"/>
+  <path d="M1200 60 720 282l66 46L1200 152Z" fill="#7e3229"/>
+  <path d="M1200 342 800 370l68 58 332 28Z" fill="#f0c190" opacity=".72"/>
+  <g fill="#4a2525">
+    <path d="M1086 224l-58 28v94l58-26Z"/><path d="M968 280l-52 26v82l52-24Z"/><path d="M856 332l-40 20v68l40-19Z"/>
+  </g>
+  <g fill="#f4c47e" opacity=".62">
+    <path d="M1086 224l-58 28v22l58-28Z"/><path d="M968 280l-52 26v20l52-26Z"/><path d="M856 332l-40 20v18l40-20Z"/>
+  </g>
+  <!-- road -->
+  <path d="M480 442h240l480 278H0Z" fill="url(#road)"/>
+  <path d="M600 442 430 720h-70L540 442Z" fill="#ffdfb8" opacity=".44"/>
+  <path d="M690 442 1020 720h92L750 442Z" fill="#8f4c3c" opacity=".25"/>
+  <g fill="none" stroke="#8c5a45" stroke-width="4" opacity=".35">
+    <path d="M420 530h380"/><path d="M350 590h520"/><path d="M250 665h710"/>
+  </g>
+  <!-- plant and bicycle hints -->
+  <g stroke="#402322" stroke-width="6" fill="none" opacity=".8"><circle cx="1012" cy="602" r="28"/><circle cx="1090" cy="602" r="28"/><path d="M1012 602l30-52h40l22 52M1042 550l22 52M1064 550l-22 52"/></g>
+  <g transform="translate(166 560)"><path d="M0 60h54l-8 44H8Z" fill="#8c3a2d"/><path d="M27 60V16M27 30c-28-8-32-36-16-46 12 8 20 22 16 46ZM27 38c24-6 30-30 18-44-14 8-22 20-18 44Z" fill="#315a42"/></g>
+  <rect width="1200" height="720" filter="url(#grain)"/>
+</svg>

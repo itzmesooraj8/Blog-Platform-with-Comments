@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="A quiet window seat with tea and an open book">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dfca"/><stop offset="1" stop-color="#bcc9b3"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c7d4"/><stop offset="1" stop-color="#e8ddc9"/></linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99366"/><stop offset="1" stop-color="#a46f48"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .12 0"/></filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="1200" height="720" fill="url(#wall)"/>
+  <!-- light patch -->
+  <path d="M560 340 1080 470v250H380Z" fill="#fff4d8" opacity=".42" filter="url(#soft)"/>
+  <!-- window -->
+  <g>
+    <rect x="574" y="34" width="500" height="500" rx="8" fill="#f4ead9"/>
+    <rect x="598" y="58" width="452" height="452" rx="4" fill="url(#sky)"/>
+    <circle cx="914" cy="176" r="58" fill="#f8d48e"/>
+    <g fill="#f7f2e8" opacity=".88"><ellipse cx="742" cy="230" rx="82" ry="28"/><ellipse cx="790" cy="212" rx="56" ry="30"/><ellipse cx="700" cy="238" rx="42" ry="20"/></g>
+    <g fill="#567d6c" opacity=".85"><path d="M598 510V420c64-48 116-32 174-2 72-54 136-36 212 4 30-12 50-10 66-22v110Z"/><path d="M598 510v-42c94-28 150-6 212-24 74-20 130-4 240-26v92Z" opacity=".55"/></g>
+    <rect x="598" y="58" width="452" height="452" fill="none" stroke="#f4ead9" stroke-width="26"/>
+    <path d="M818 58v452M598 284h452" stroke="#f4ead9" stroke-width="16"/>
+    <!-- rain marks -->
+    <g stroke="#ffffff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"><path d="M664 112l-10 34"/><path d="M714 156l-8 28"/><path d="M930 300l-10 34"/><path d="M1030 96l-8 30"/><path d="M652 318l-8 28"/><path d="M972 360l-8 30"/></g>
+    <rect x="548" y="526" width="552" height="26" rx="8" fill="#e6d8c4"/>
+    <rect x="548" y="536" width="552" height="10" fill="#b8a58d" opacity=".5"/>
+  </g>
+  <!-- curtain -->
+  <path d="M1090 20h110v590h-108c22-126 46-244 34-370-8-84-30-152-36-220Z" fill="#efe3cf"/>
+  <path d="M1122 20c-6 150 34 270 4 420-8 42-24 90-34 170h68V20Z" fill="#d5c4a9" opacity=".65"/>
+  <g stroke="#c9b699" stroke-width="3" fill="none" opacity=".7"><path d="M1110 90c12 112 18 220-10 330"/><path d="M1140 60c8 122 10 236-12 354"/></g>
+  <!-- sill plant -->
+  <g transform="translate(668 438)">
+    <path d="M0 48h64l-10 48H10Z" fill="#c96a45"/>
+    <g fill="#3f6856"><path d="M32 48C8 24 4-8 18-26c18 12 24 42 14 74Z"/><path d="M32 48c6-34 22-62 44-68 6 26-12 56-44 68Z"/><path d="M32 48C24 22 28-2 40-12c12 16 10 40-8 60Z" opacity=".8"/></g>
+  </g>
+  <!-- table -->
+  <rect x="0" y="558" width="1200" height="162" fill="url(#table)"/>
+  <rect x="0" y="558" width="1200" height="10" fill="#e2b88c"/>
+  <g opacity=".25" stroke="#6a4329" stroke-width="2"><path d="M0 620c160-18 280 10 430-4s300 14 470-2 220 8 300 0"/><path d="M0 668c190-14 300 10 470-2s280 12 420 0 220 6 310 0"/></g>
+  <!-- book -->
+  <g transform="translate(378 548) rotate(-5)">
+    <path d="M0 20C58 0 108 4 156 24v92C106 96 56 94 0 112Z" fill="#f7eedf"/>
+    <path d="M312 20C254 0 204 4 156 24v92c50-20 100-22 156-4Z" fill="#efe1cb"/>
+    <path d="M156 24v92" stroke="#c7b396" stroke-width="4"/>
+    <g stroke="#b5a288" stroke-width="3.5" stroke-linecap="round"><path d="M28 40c34-10 68-8 104 4"/><path d="M28 60c34-10 68-8 104 4"/><path d="M28 80c34-10 68-8 104 4"/><path d="M182 44c34-10 68-8 102 2"/><path d="M182 64c34-10 68-8 102 2"/><path d="M182 84c28-8 56-8 86 0"/></g>
+    <path d="M310 34v78l22-12 22 12V28Z" fill="#c65a32"/>
+  </g>
+  <!-- mug -->
+  <g transform="translate(836 524)">
+    <ellipse cx="50" cy="96" rx="94" ry="14" fill="#6f4a30" opacity=".25"/>
+    <path d="M92 34c42 0 42 50 0 50" fill="none" stroke="#f2e5d0" stroke-width="14"/>
+    <path d="M8 26h88l-9 66c-2 16-14 24-35 24s-33-8-35-24Z" fill="#f2e5d0"/>
+    <ellipse cx="52" cy="26" rx="44" ry="11" fill="#fbf4e8"/>
+    <ellipse cx="52" cy="28" rx="36" ry="8" fill="#a5623d"/>
+    <g fill="none" stroke="#f7f1e5" stroke-width="6" stroke-linecap="round" opacity=".75"><path d="M38 8c-12-18 12-24 2-44"/><path d="M64 6c-10-16 10-22 2-38"/></g>
+  </g>
+  <rect width="1200" height="720" filter="url(#grain)"/>
+</svg>

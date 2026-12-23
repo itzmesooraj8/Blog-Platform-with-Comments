@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Layered ocean waves under a pale sun">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12344b"/><stop offset=".55" stop-color="#22566b"/><stop offset="1" stop-color="#4d8a91"/></linearGradient>
+    <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6f7c"/><stop offset="1" stop-color="#154256"/></linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d566b"/><stop offset="1" stop-color="#0d2b3f"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .8 0 0 0 0 .9 0 0 0 0 .9 0 0 0 .07 0"/></filter>
+  </defs>
+  <rect width="1200" height="720" fill="url(#sky)"/>
+  <circle cx="862" cy="192" r="92" fill="#f6dfb4"/>
+  <circle cx="862" cy="192" r="138" fill="#f6dfb4" opacity=".13"/>
+  <g fill="#f6dfb4" opacity=".28"><rect x="852" y="318" width="20" height="58" rx="10"/><rect x="828" y="310" width="68" height="12" rx="6"/></g>
+  <path d="M0 372c122-34 206-6 312 2s198-30 328-8 240 34 360 8 160-30 200-24v370H0Z" fill="#3b7f88" opacity=".55"/>
+  <g fill="none" stroke="#a8d5d2" stroke-width="4" stroke-linecap="round" opacity=".5">
+    <path d="M100 262c16-12 30-12 44 0 14-12 28-12 42 0"/><path d="M232 222c12-9 24-9 34 0 10-9 22-9 32 0"/><path d="M1046 280c12-9 22-9 32 0 10-9 20-9 30 0"/>
+  </g>
+  <path d="M0 450c96-40 188-40 284-6s174 44 278 6 190-50 300-8 226 36 338-8v286H0Z" fill="url(#w1)"/>
+  <path d="M0 450c96-40 188-40 284-6s174 44 278 6 190-50 300-8 226 36 338-8" fill="none" stroke="#d9ede2" stroke-width="9" stroke-linecap="round" opacity=".82"/>
+  <g fill="none" stroke="#9bd0cc" stroke-width="4" stroke-linecap="round" opacity=".5">
+    <path d="M82 496c50-20 98-18 146 2"/><path d="M410 490c58-18 108-10 156 8"/><path d="M720 470c62-20 120-18 182 2"/><path d="M956 480c56-16 108-14 158 2"/>
+  </g>
+  <path d="M0 566c134-54 250-28 388 8s244 26 362-12 270-34 450 14v144H0Z" fill="url(#w2)"/>
+  <path d="M0 566c134-54 250-28 388 8s244 26 362-12 270-34 450 14" fill="none" stroke="#f6dfb4" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+  <path d="M0 652c150-38 272-4 422 10s268 4 406-18 242-18 372 10v66H0Z" fill="#0a2234"/>
+  <path d="M0 652c150-38 272-4 422 10s268 4 406-18 242-18 372 10" fill="none" stroke="#7fb9bd" stroke-width="6" opacity=".55"/>
+  <g fill="#f6dfb4" opacity=".55"><circle cx="742" cy="604" r="4"/><circle cx="786" cy="592" r="3"/><circle cx="822" cy="612" r="5"/><circle cx="884" cy="596" r="3"/><circle cx="930" cy="616" r="4"/><circle cx="680" cy="620" r="3"/></g>
+  <rect width="1200" height="720" filter="url(#grain)"/>
+</svg>
